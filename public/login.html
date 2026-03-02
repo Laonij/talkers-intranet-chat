@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Intranet • Login</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Login</h1>
+      <p>Entre com seu usuário e senha para acessar o chat interno.</p>
+
+      <div class="row">
+        <div class="col">
+          <label>Email</label>
+          <input id="email" type="email" placeholder="seu@email.com" autocomplete="username" />
+        </div>
+        <div class="col">
+          <label>Senha</label>
+          <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+      </div>
+
+      <div style="margin-top:14px" class="toolbar">
+        <button class="primary" id="btnLogin">Entrar</button>
+        <span class="badge">Local • HTTP</span>
+      </div>
+
+      <div id="msg"></div>
+      <p class="small" style="margin-top:12px">Dica: após rodar <code>npm run seed</code>, use <b>admin@local</b> / <b>Admin#1234</b>.</p>
+    </div>
+  </div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  function show(type, text){
+    const el = $("msg");
+    el.innerHTML = `<div class="${type}">${text}</div>`;
+  }
+
+  $("btnLogin").addEventListener("click", async () => {
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    if(!email || !password) return show("error", "Preencha email e senha.");
+
+    const r = await fetch("/api/login", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ email, password })
+    });
+
+    if(!r.ok){
+      return show("error", "Login inválido. Verifique email/senha.");
+    }
+    window.location.href = "/";
+  });
+</script>
+</body>
+</html>

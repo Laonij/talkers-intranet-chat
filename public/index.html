@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Intranet • Chat</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar" style="margin-bottom:14px">
+      <div>
+        <h1 style="margin:0">Chat Interno</h1>
+        <div class="small" id="whoami"></div>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+        <select id="mode">
+          <option value="geral">Geral</option>
+          <option value="empresa">Empresa (buscar na base interna)</option>
+        </select>
+        <a href="/admin.html" class="badge" id="adminLink" style="text-decoration:none; display:none">Admin</a>
+        <button class="danger" id="btnLogout">Sair</button>
+      </div>
+    </div>
+
+    <div class="card chat">
+      <div class="messages" id="messages"></div>
+
+      <div class="footer">
+        <textarea id="input" placeholder="Escreva sua pergunta... (Enter para enviar, Shift+Enter para quebra de linha)"></textarea>
+        <button class="primary" id="send">Enviar</button>
+      </div>
+      <div class="small">Dica: no modo <b>Empresa</b>, a resposta deve vir com fontes (quando RAG estiver configurado).</div>
+    </div>
+  </div>
+
+<script src="/client.js"></script>
+</body>
+</html>

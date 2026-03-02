@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Intranet • Admin</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar" style="margin-bottom:14px">
+      <div>
+        <h1 style="margin:0">Admin</h1>
+        <p class="small" style="margin:6px 0 0 0">Criar usuários e visualizar lista.</p>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center">
+        <a href="/" class="badge" style="text-decoration:none">Voltar</a>
+        <button class="danger" id="btnLogout">Sair</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <div class="card">
+          <h1>Novo usuário</h1>
+
+          <label>Nome</label>
+          <input id="name" placeholder="Nome da pessoa" />
+
+          <label>Email</label>
+          <input id="email" type="email" placeholder="email@empresa.com" />
+
+          <label>Senha</label>
+          <input id="password" type="password" placeholder="Crie uma senha" />
+
+          <label>Perfil</label>
+          <select id="role">
+            <option value="user">user</option>
+            <option value="admin">admin</option>
+          </select>
+
+          <div style="margin-top:14px">
+            <button class="primary" id="btnCreate">Criar</button>
+          </div>
+
+          <div id="msg"></div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card">
+          <h1>Usuários</h1>
+          <div class="small" id="usersCount"></div>
+          <div id="users"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const $ = (id)=>document.getElementById(id);
+
+  function show(type, text){
+    $("msg").innerHTML = `<div class="${type}">${text}</div>`;
+  }
+
+  async function me(){
+    const r = await fetch("/api/me");
+    if(!r.ok){ window.location.href="/login.html"; return null; }
+    return r.json();
+  }
+
+  async function loadUsers(){
+    const r = await fetch("/api/admin/users");
+    if(r.status === 403){
+      document.body.innerHTML = '<div class="container"><div class="card"><h1>Sem permissão</h1><p>Você precisa ser admin.</p><a href="/" class="badge" style="text-decoration:none">Voltar</a></div></div>';
+      return;
+    }
+    if(!r.ok){ window.location.href="/login.html"; return; }
+    const data = await r.json();
+    $("usersCount").textContent = `${data.users.length} usuário(s)`;
+    $("users").innerHTML = data.users.map(u => `
+      <div class="card" style="margin-top:10px">
+        <div><b>${u.name}</b> <span class="badge">${u.role}</span></div>
+        <div class="small">${u.email}</div>
+        <div class="small">Criado: ${u.created_at}</div>
+      </div>
+    `).join("");
+  }
+
+  $("btnLogout").addEventListener("click", async ()=>{
+    await fetch("/api/logout", { method:"POST" });
+    window.location.href="/login.html";
+  });
+
+  $("btnCreate").addEventListener("click", async ()=>{
+    const payload = {
+      name: $("name").value.trim(),
+      email: $("email").value.trim(),
+      password: $("password").value,
+      role: $("role").value
+    };
+    if(!payload.name || !payload.email || !payload.password){
+      return show("error", "Preencha nome, email e senha.");
+    }
+    const r = await fetch("/api/admin/users", {
+      method:"POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(payload)
+    });
+    const data = await r.json().catch(()=>({}));
+    if(!r.ok){
+      if(data.error === "email_in_use") return show("error", "Esse email já está em uso.");
+      if(r.status === 403) return show("error", "Sem permissão (precisa ser admin).");
+      return show("error", "Erro ao criar usuário.");
+    }
+    show("ok", "Usuário criado com sucesso.");
+    $("name").value=""; $("email").value=""; $("password").value=""; $("role").value="user";
+    await loadUsers();
+  });
+
+  (async ()=>{
+    const info = await me();
+    if(!info) return;
+    if(info.user.role !== 'admin'){
+      document.body.innerHTML = '<div class="container"><div class="card"><h1>Sem permissão</h1><p>Você precisa ser admin.</p><a href="/" class="badge" style="text-decoration:none">Voltar</a></div></div>';
+      return;
+    }
+    await loadUsers();
+  })();
+</script>
+</body>
+</html>

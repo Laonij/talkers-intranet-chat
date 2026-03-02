@@ -1,0 +1,98 @@
+:root{
+  --bg:#0b0f17;
+  --card:#121a26;
+  --muted:#94a3b8;
+  --text:#e5e7eb;
+  --accent:#22c55e;
+  --danger:#ef4444;
+  --border:#233044;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background: radial-gradient(1000px 700px at 20% 0%, #101a33 0%, var(--bg) 60%);
+  color:var(--text);
+}
+.container{max-width:980px;margin:0 auto;padding:24px}
+.card{
+  background: rgba(18,26,38,.9);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+.row{display:flex; gap:16px; flex-wrap:wrap}
+.col{flex:1; min-width:280px}
+h1{margin:0 0 10px 0; font-size:24px}
+p{color:var(--muted); margin: 8px 0 0 0}
+label{display:block; font-size:13px; color: var(--muted); margin: 12px 0 6px}
+input, select, textarea{
+  width:100%;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#0f1623;
+  color:var(--text);
+  outline:none;
+}
+button{
+  border:1px solid var(--border);
+  background:#0f1623;
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:10px;
+  cursor:pointer;
+}
+button.primary{
+  background: linear-gradient(180deg, #22c55e, #16a34a);
+  border:none;
+  color:#07110b;
+  font-weight:700;
+}
+button.danger{
+  background: transparent;
+  border-color: rgba(239,68,68,.5);
+  color: #fecaca;
+}
+.toolbar{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.badge{
+  font-size:12px;
+  padding:4px 10px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  color:var(--muted);
+}
+.error{color:#fecaca; background: rgba(239,68,68,.15); border: 1px solid rgba(239,68,68,.35); padding:10px 12px; border-radius:10px; margin-top:12px}
+.ok{color:#bbf7d0; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.3); padding:10px 12px; border-radius:10px; margin-top:12px}
+.chat{height:62vh; min-height:420px; display:flex; flex-direction:column; gap:12px}
+.messages{
+  flex:1;
+  overflow:auto;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:#0b1220;
+}
+.msg{margin:10px 0; display:flex; gap:10px}
+.bubble{
+  padding:10px 12px;
+  border-radius:12px;
+  max-width:88%;
+  border:1px solid var(--border);
+  white-space: pre-wrap;
+  line-height: 1.35;
+}
+.msg.user{justify-content:flex-end}
+.msg.user .bubble{background: rgba(34,197,94,.10); border-color: rgba(34,197,94,.25)}
+.msg.assistant .bubble{background: rgba(148,163,184,.06)}
+.small{font-size:12px; color:var(--muted)}
+.sources{
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(148,163,184,.25);
+  font-size: 12px;
+  color: var(--muted);
+}
+.footer{display:flex; gap:10px}
+.footer textarea{resize:none; height:46px}
